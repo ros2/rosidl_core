@@ -29,6 +29,16 @@
   <buildtool_export_depend condition="$DISABLE_GROUPS_WORKAROUND != 1">rosidl_typesupport_fastrtps_cpp</buildtool_export_depend>
   <buildtool_export_depend condition="$DISABLE_GROUPS_WORKAROUND != 1">rosidl_typesupport_introspection_cpp</buildtool_export_depend>
 
+  <!-- Linters the generators above find_package() when an interface package passes
+       ADD_LINTER_TESTS to rosidl_generate_interfaces(). They are only needed to build and test
+       downstream interface packages; a 'test_export_depend' would describe that better, but
+       package.xml has no such tag. See ros2/rosidl_python#199 -->
+  <buildtool_export_depend>ament_cmake_cpplint</buildtool_export_depend>
+  <buildtool_export_depend>ament_cmake_flake8</buildtool_export_depend>
+  <buildtool_export_depend>ament_cmake_mypy</buildtool_export_depend>
+  <buildtool_export_depend>ament_cmake_pep257</buildtool_export_depend>
+  <buildtool_export_depend>ament_cmake_uncrustify</buildtool_export_depend>
+
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 
